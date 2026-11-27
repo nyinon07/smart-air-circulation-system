@@ -1,6 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-import { getDatabase, ref, onValue, update } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
+import { getDatabase, ref, onValue, set } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
 
 // 1) Paste your Firebase web app configuration values below.
 // Get them from Firebase Console > Project settings > Your apps > Config.
@@ -173,11 +173,23 @@ function setModeDisplay(mode) {
 }
 
 async function sendVentilationCommand(values) {
+  const messageIds = ["control-message", "control-message-2"];
+
   try {
-    await update(ref(database, "ventilation"), values);
-    setText(["control-message", "control-message-2"], "Command saved to Firebase. The ESP8266 must receive it to operate the physical fan.");
+    // Write each permitted child path directly.
+    // The Firebase rules grant write access to ventilation/command and
+    // ventilation/mode individually, not necessarily to the parent path.
+    for (const [key, value] of Object.entries(values)) {
+      if (!["command", "mode"].includes(key)) {
+        throw new Error(`Unsupported ventilation field: ${key}`);
+      }
+      await set(ref(database, `ventilation/${key}`), value);
+    }
+
+    setText(messageIds, "Command saved to Firebase. Waiting for ESP8266 confirmation...");
   } catch (error) {
-    setText(["control-message", "control-message-2"], `Could not update Firebase: ${error.message}`);
+    console.error("Firebase ventilation write failed:", error);
+    setText(messageIds, `Firebase write failed: ${error.code || error.message}`);
   }
 }
 document.getElementById("turn-on").addEventListener("click", () => sendVentilationCommand({command: "ON"}));
@@ -186,7 +198,10 @@ document.getElementById("turn-on-control").addEventListener("click", () => sendV
 document.getElementById("turn-off-control").addEventListener("click", () => sendVentilationCommand({command: "OFF"}));
 
 function handleModeChange(value) {
-  sendVentilationCommand({mode: value});
+  const mode = String(value).toUpperCase();
+  if (!["AUTO", "MANUAL"].includes(mode)) return;
+  setText(["control-message", "control-message-2"], `Saving ${mode} mode to Firebase...`);
+  sendVentilationCommand({mode});
 }
 document.getElementById("mode-select").addEventListener("change", event => {
   document.getElementById("mode-select-control").value = event.target.value;

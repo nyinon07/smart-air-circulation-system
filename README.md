@@ -26,3 +26,9 @@ The page reads these paths and writes only `ventilation/command` and `ventilatio
 
 ## Important
 This frontend uses Firebase's browser module SDK from Google's CDN. It does not require npm or a build tool. Keep your Firebase Realtime Database rules locked to authenticated users. Never publish an administrator password or private service-account credentials.
+
+
+Controls write directly to the child paths `ventilation/command` and
+`ventilation/mode`. This matches Firebase Realtime Database rules that grant
+write access to those child nodes without requiring write access to the
+`ventilation` parent object.
