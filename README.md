@@ -32,3 +32,11 @@ Controls write directly to the child paths `ventilation/command` and
 `ventilation/mode`. This matches Firebase Realtime Database rules that grant
 write access to those child nodes without requiring write access to the
 `ventilation` parent object.
+
+
+Brand assets supplied by the project owner:
+- logo-amihan.svg
+- fan.svg
+- Lucidity-Condensed.ttf
+
+The dashboard uses the supplied Lucidity Condensed font for headings and restores the AMIHAN teal/aqua visual theme. Chart creation uses independent Chart.js configuration objects to avoid structuredClone failing on callback functions.

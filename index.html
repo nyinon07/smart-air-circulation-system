@@ -11,7 +11,7 @@
 <body>
   <section id="login-screen" class="login-screen">
     <form id="login-form" class="login-card">
-      <div class="login-brand"><span class="brand-icon">〰</span><div><strong>AEROFLOW</strong><small>SMART AIR SYSTEM</small></div></div>
+      <div class="login-brand"><img class="brand-logo" src="logo-amihan.svg" alt="AMIHAN Smart Air System"></div>
       <p class="eyebrow">ADMINISTRATOR ACCESS</p>
       <h1>Welcome back</h1>
       <p class="login-intro">Sign in to access the air circulation dashboard.</p>
@@ -27,7 +27,7 @@
 
   <div class="app-shell" id="app-shell" hidden>
     <aside class="sidebar">
-      <a class="brand" href="#"><span class="brand-icon">〰</span><span><strong>AEROFLOW</strong><small>SMART AIR SYSTEM</small></span></a>
+      <a class="brand" href="#"><img class="brand-logo" src="logo-amihan.svg" alt="AMIHAN Smart Air System"></a>
       <p class="nav-label">MAIN MENU</p>
       <nav>
         <button class="nav-link active" data-page="overview">▦ <span>Overview</span></button>
@@ -58,7 +58,7 @@
           <article class="panel chart-panel"><div class="panel-heading"><div><h3>Temperature History</h3><p>Temperature trend · last 60 minutes</p></div><span class="mini-pill">LIVE DATA</span></div><div class="chart-wrap"><canvas id="temperatureChart"></canvas></div></article>
           <article class="panel ventilation-panel">
             <div class="panel-heading"><div><h3>Ventilation Control</h3><p>Main ventilation unit</p></div><span class="state-pill off" id="fan-status">UNKNOWN</span></div>
-            <div class="fan-display"><div class="fan-symbol" id="fan-symbol">✥</div><h2 id="fan-title">Waiting for status</h2><p id="fan-description">Status will appear when Firebase data loads.</p></div>
+            <div class="fan-display"><div class="fan-symbol" id="fan-symbol"><img src="fan.svg" alt="" /></div><h2 id="fan-title">Waiting for status</h2><p id="fan-description">Status will appear when Firebase data loads.</p></div>
             <label class="field-label" for="mode-select">OPERATING MODE</label>
             <select id="mode-select"><option value="MANUAL">Manual</option><option value="AUTO">Automatic</option></select>
             <div class="control-buttons"><button class="button button-on" id="turn-on" type="button">⏻ Turn ON</button><button class="button button-off" id="turn-off" type="button">⏻ Turn OFF</button></div>
@@ -82,7 +82,7 @@
 
       <section class="page" id="controls-page">
         <div class="section-heading"><div><h2>System Controls</h2><p>Send ventilation commands to Firebase</p></div></div>
-        <article class="panel control-page-panel"><div class="fan-display large"><div class="fan-symbol" id="fan-symbol-control">✥</div><h2 id="fan-title-control">Waiting for status</h2><p>Ventilation unit · Main controller</p><span class="state-pill off" id="fan-status-control">UNKNOWN</span></div><div class="control-settings">
+        <article class="panel control-page-panel"><div class="fan-display large"><div class="fan-symbol" id="fan-symbol-control"><img src="fan.svg" alt="" /></div><h2 id="fan-title-control">Waiting for status</h2><p>Ventilation unit · Main controller</p><span class="state-pill off" id="fan-status-control">UNKNOWN</span></div><div class="control-settings">
           <label class="field-label" for="mode-select-control">OPERATING MODE</label><select id="mode-select-control"><option value="MANUAL">Manual</option><option value="AUTO">Automatic</option></select>
           <div class="control-buttons"><button class="button button-on" id="turn-on-control" type="button">⏻ Turn ON</button><button class="button button-off" id="turn-off-control" type="button">⏻ Turn OFF</button></div>
           <p class="demo-note" id="control-message-2">Commands are sent to Firebase. Physical operation requires the ESP8266 controller to be online.</p>
@@ -96,7 +96,7 @@
         </div></article>
         <div class="notice"><strong>Hardware architecture</strong><p>This installation uses one ESP8266 as the master controller. The DHT22 is a sensor connected directly to that controller; it is not a separate slave node.</p></div>
       </section>
-      <footer>© 2026 © 2026 AEROFLOW · IoT SMART AIR CIRCULATION SYSTEM <span>FIREBASE CONNECTED</span></footer>
+      <footer>© 2026 AMIHAN · IoT SMART AIR CIRCULATION SYSTEM <span>FIREBASE CONNECTED</span></footer>
     </main>
   </div>
   <script type="module" src="script.js"></script>

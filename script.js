@@ -213,33 +213,76 @@ document.getElementById("mode-select-control").addEventListener("change", event 
 });
 
 function createCharts() {
-  if (typeof Chart === "undefined") return;
-  const config = {
+  if (typeof Chart === "undefined") {
+    console.error("Chart.js did not load. Check the Chart.js CDN connection.");
+    return;
+  }
+
+  const makeConfig = () => ({
     type: "line",
-    data: { labels: historyLabels, datasets: [{
-      label: "Temperature (°C)", data: historyValues,
-      borderColor: "#22a88e", backgroundColor: "rgba(34, 168, 142, 0.12)",
-      fill: true, tension: 0.38, borderWidth: 2, pointRadius: 3
-    }]},
+    data: {
+      labels: historyLabels,
+      datasets: [{
+        label: "Temperature (°C)",
+        data: historyValues,
+        borderColor: "#087da0",
+        backgroundColor: "rgba(8, 125, 160, 0.16)",
+        fill: true,
+        tension: 0.25,
+        borderWidth: 3,
+        pointRadius: 3,
+        pointHoverRadius: 5,
+        pointBackgroundColor: "#ffffff",
+        pointBorderColor: "#087da0",
+        pointBorderWidth: 2
+      }]
+    },
     options: {
-      responsive: true, maintainAspectRatio: false,
-      animation: false, plugins: {legend: {display: false}},
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: false,
+      interaction: {intersect: false, mode: "index"},
+      plugins: {
+        legend: {display: false},
+        tooltip: {callbacks: {label: context => ` ${Number(context.parsed.y).toFixed(1)} °C`}}
+      },
       scales: {
         y: {
-          min: 20, max: 30,
-          grid: {color: "#dfe7ec"},
-          title: {display: true, text: "Temperature (°C)", color: "#526273", font: {size: 13, weight: "600"}},
-          ticks: {color: "#526273", font: {size: 12, weight: "600"}, stepSize: 2, callback: value => Number(value).toFixed(0) + "°"}
+          min: 20,
+          max: 30,
+          grid: {color: "rgba(45, 112, 135, 0.15)"},
+          title: {
+            display: true,
+            text: "Temperature (°C)",
+            color: "#24586a",
+            font: {size: 14, weight: "bold"}
+          },
+          ticks: {
+            color: "#24586a",
+            font: {size: 13, weight: "bold"},
+            stepSize: 2,
+            callback: value => Number(value).toFixed(0) + "°"
+          }
         },
         x: {
           grid: {display: false},
-          ticks: {color: "#526273", font: {size: 11, weight: "600"}, maxTicksLimit: 6, maxRotation: 0, autoSkip: true}
+          ticks: {
+            color: "#24586a",
+            font: {size: 12, weight: "bold"},
+            maxTicksLimit: 6,
+            maxRotation: 0,
+            autoSkip: true
+          }
         }
       }
     }
-  };
-  temperatureChart = new Chart(document.getElementById("temperatureChart"), structuredClone(config));
-  monitoringChart = new Chart(document.getElementById("monitoringChart"), structuredClone(config));
+  });
+
+  const overviewCanvas = document.getElementById("temperatureChart");
+  const monitoringCanvas = document.getElementById("monitoringChart");
+
+  if (overviewCanvas) temperatureChart = new Chart(overviewCanvas, makeConfig());
+  if (monitoringCanvas) monitoringChart = new Chart(monitoringCanvas, makeConfig());
 }
 function addTemperaturePoint(value) {
   const now = Date.now();
