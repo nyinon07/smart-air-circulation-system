@@ -19,9 +19,10 @@
 - `ventilation/command`
 - `ventilation/mode`
 - `ventilation/actualState`
-- `devices/master`, `devices/slave1`, `devices/slave2`
+- `devices/master/lastSeen` (Unix epoch milliseconds, updated by ESP8266 every 5 seconds)
+- `devices/master/name` (controller name)
 
-The page reads these paths and writes only `ventilation/command` and `ventilation/mode` when the administrator uses the controls. The physical fan will not operate until an ESP32 is programmed to listen for commands and update `actualState`.
+The page reads these paths and writes only `ventilation/command` and `ventilation/mode` when the administrator uses the controls. This installation uses one ESP8266 master controller; the DHT22 is directly connected to it, not a separate slave node. The website marks the controller ONLINE when its `lastSeen` heartbeat is no older than 15 seconds, otherwise OFFLINE.
 
 ## Important
 This frontend uses Firebase's browser module SDK from Google's CDN. It does not require npm or a build tool. Keep your Firebase Realtime Database rules locked to authenticated users. Never publish an administrator password or private service-account credentials.

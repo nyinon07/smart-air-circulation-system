@@ -3,69 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="AMIHAN smart air circulation monitoring dashboard">
-  <title>AMIHAN | Smart Air Circulation</title>
+  <meta name="description" content="AEROFLOW smart air circulation monitoring dashboard">
+  <title>AEROFLOW | Smart Air Circulation</title>
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
-<section id="login-screen" class="login-screen">
-    <!-- SIGN IN FORM -->
+  <section id="login-screen" class="login-screen">
     <form id="login-form" class="login-card">
-      <div class="login-brand">
-        <img src="logo amihan.svg" alt="AMIHAN Logo" style="width: 72px; height: 72px; object-fit: contain;">
-        <div><strong>AMIHAN</strong><small>SMART AIR SYSTEM</small></div>
-      </div>
+      <div class="login-brand"><span class="brand-icon">〰</span><div><strong>AEROFLOW</strong><small>SMART AIR SYSTEM</small></div></div>
       <p class="eyebrow">ADMINISTRATOR ACCESS</p>
       <h1>Welcome back</h1>
       <p class="login-intro">Sign in to access the air circulation dashboard.</p>
-
       <label for="login-email">Email address</label>
       <input id="login-email" type="email" autocomplete="username" placeholder="admin@example.com" required>
-
       <label for="login-password">Password</label>
       <input id="login-password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
-
       <button class="button button-on login-submit" type="submit">Sign in</button>
       <p id="login-message" class="form-message" role="status"></p>
-
-      <p class="auth-switch">
-        Need an account? <button type="button" id="show-signup" class="link-button">Sign up</button>
-      </p>
-      <small class="login-foot">Authorized project administrator only</small>
-    </form>
-
-    <form id="signup-form" class="login-card" hidden>
-      <div class="login-brand">
-        <img src="logo amihan.svg" alt="AMIHAN Logo" style="width: 72px; height: 72px; object-fit: contain;">
-        <div><strong>AMIHAN</strong><small>SMART AIR SYSTEM</small></div>
-      </div>
-      <p class="eyebrow">NEW ACCOUNT REGISTRATION</p>
-      <h1>Create account</h1>
-      <p class="login-intro">Register to monitor and control the air circulation system.</p>
-
-      <label for="signup-email">Email address</label>
-      <input id="signup-email" type="email" autocomplete="email" placeholder="you@example.com" required>
-
-      <label for="signup-password">Password</label>
-      <input id="signup-password" type="password" autocomplete="new-password" placeholder="At least 6 characters" minlength="6" required>
-
-      <label for="signup-confirm-password">Confirm password</label>
-      <input id="signup-confirm-password" type="password" autocomplete="new-password" placeholder="Re-enter your password" minlength="6" required>
-
-      <button class="button button-on login-submit" type="submit">Create account</button>
-      <p id="signup-message" class="form-message" role="status"></p>
-
-      <p class="auth-switch">
-        Already have an account? <button type="button" id="show-login" class="link-button">Sign in</button>
-      </p>
       <small class="login-foot">Authorized project administrator only</small>
     </form>
   </section>
 
   <div class="app-shell" id="app-shell" hidden>
     <aside class="sidebar">
-      <a class="brand" href="#"><img src="logo amihan.svg" alt="AMIHAN Logo" style="width: 72px; height: 72px; object-fit: contain;"><span><strong>AMIHAN</strong><small>SMART AIR SYSTEM</small></span></a>
+      <a class="brand" href="#"><span class="brand-icon">〰</span><span><strong>AEROFLOW</strong><small>SMART AIR SYSTEM</small></span></a>
       <p class="nav-label">MAIN MENU</p>
       <nav>
         <button class="nav-link active" data-page="overview">▦ <span>Overview</span></button>
@@ -76,7 +38,6 @@
       <div class="sidebar-bottom">
         <div class="connection-card"><span class="status-dot" id="connection-dot"></span><div><strong id="connection-label">Connecting...</strong><small>Firebase Realtime Database</small></div></div>
         <button id="logout-button" class="logout-button">↪ Sign out</button>
-        <p class="sidebar-foot">AMIHAN · GROUP 1</p>
       </div>
     </aside>
 
@@ -88,56 +49,54 @@
 
       <section class="page active" id="overview-page">
         <div class="section-heading"><div><h2>Environmental Overview</h2><p>Readings from Firebase Realtime Database</p></div><span class="updated-label">Last update: <span id="last-updated">Waiting...</span></span></div>
-        <div class="metrics-grid">
-          <article class="metric-card"><div class="metric-top"><span class="metric-icon orange">🌡</span><span class="node-tag">NODE 01</span></div><p class="metric-label">Temperature</p><div class="metric-value"><span id="temperature-value">--</span> <small>°C</small></div><p class="metric-note">Current temperature</p></article>
-          <article class="metric-card"><div class="metric-top"><span class="metric-icon blue">💧</span><span class="node-tag">NODE 01</span></div><p class="metric-label">Humidity</p><div class="metric-value"><span id="humidity-value">--</span> <small>%</small></div><p class="metric-note">Relative humidity</p></article>
-          <article class="metric-card"><div class="metric-top"><span class="metric-icon purple">⌘</span><span class="node-tag">NETWORK</span></div><p class="metric-label">Active Sensor Nodes</p><div class="metric-value"><span id="active-nodes-value">--</span> <small>/ 2</small></div><p class="metric-note">Reported device status</p></article>
+        <div class="metrics-grid metrics-grid-three">
+          <article class="metric-card"><div class="metric-top"><span class="metric-icon orange">🌡</span><span class="node-tag">MASTER</span></div><p class="metric-label">Temperature</p><div class="metric-value"><span id="temperature-value">--</span> <small>°C</small></div><p class="metric-note">Current DHT22 reading</p></article>
+          <article class="metric-card"><div class="metric-top"><span class="metric-icon blue">💧</span><span class="node-tag">MASTER</span></div><p class="metric-label">Humidity</p><div class="metric-value"><span id="humidity-value">--</span> <small>%</small></div><p class="metric-note">Relative humidity</p></article>
+          <article class="metric-card"><div class="metric-top"><span class="metric-icon purple">⌘</span><span class="node-tag">DEVICE</span></div><p class="metric-label">Active Controllers</p><div class="metric-value"><span id="active-nodes-value">0</span> <small>/ 1</small></div><p class="metric-note">ESP8266 master controller</p></article>
         </div>
         <div class="content-grid">
-          <article class="panel chart-panel"><div class="panel-heading"><div><h3>Temperature History</h3><p>Recent values received by this page</p></div><span class="mini-pill">LIVE DATA</span></div><div class="chart-wrap"><canvas id="temperatureChart"></canvas></div></article>
+          <article class="panel chart-panel"><div class="panel-heading"><div><h3>Temperature History</h3><p>Temperature trend · last 60 minutes</p></div><span class="mini-pill">LIVE DATA</span></div><div class="chart-wrap"><canvas id="temperatureChart"></canvas></div></article>
           <article class="panel ventilation-panel">
             <div class="panel-heading"><div><h3>Ventilation Control</h3><p>Main ventilation unit</p></div><span class="state-pill off" id="fan-status">UNKNOWN</span></div>
-            <div class="fan-display"><div class="fan-symbol" id="fan-symbol"><img src="Fan.svg" alt="Exhaust Fan" style="width: 48px; height: 48px; object-fit: contain; vertical-align: middle;"></div><h2 id="fan-title">Waiting for status</h2><p id="fan-description">Status will appear when Firebase data loads.</p></div>
+            <div class="fan-display"><div class="fan-symbol" id="fan-symbol">✥</div><h2 id="fan-title">Waiting for status</h2><p id="fan-description">Status will appear when Firebase data loads.</p></div>
             <label class="field-label" for="mode-select">OPERATING MODE</label>
-            <select id="mode-select"><option value="MANUAL">Manual</option><option value="AUTOMATIC">Automatic</option></select>
+            <select id="mode-select"><option value="MANUAL">Manual</option><option value="AUTO">Automatic</option></select>
             <div class="control-buttons"><button class="button button-on" id="turn-on" type="button">⏻ Turn ON</button><button class="button button-off" id="turn-off" type="button">⏻ Turn OFF</button></div>
-            <p class="demo-note" id="control-message">Commands are sent to Firebase. Physical operation requires the ESP32 integration.</p>
+            <p class="demo-note" id="control-message">Commands are sent to Firebase. Physical operation requires the ESP8266 controller to be online.</p>
           </article>
         </div>
-        <article class="panel nodes-panel"><div class="panel-heading"><div><h3>Sensor Network</h3><p>Master–slave architecture</p></div><span class="mini-pill">DEVICE STATUS</span></div><div class="node-list">
-          <div class="node-row"><span class="node-icon">▣</span><div class="node-info"><strong>Master Node</strong><small>Main controller · Wi-Fi</small></div><span class="node-state" id="master-status">Unknown</span></div>
-          <div class="node-row"><span class="node-icon">🌡</span><div class="node-info"><strong>Slave Node 01</strong><small>Temperature and humidity</small></div><span class="node-state" id="slave1-status">Unknown</span></div>
+        <article class="panel nodes-panel"><div class="panel-heading"><div><h3>Controller Status</h3><p>Single-device architecture</p></div><span class="mini-pill">DEVICE STATUS</span></div><div class="node-list">
+          <div class="node-row"><span class="node-icon">▣</span><div class="node-info"><strong>AEROFLOW Master Controller · ESP8266</strong><small>DHT22 temperature and humidity · Relay and fan · Wi-Fi</small><small id="master-last-seen">Last communication: waiting for heartbeat</small></div><span class="node-state node-offline" id="master-status">OFFLINE</span></div>
         </div></article>
       </section>
 
       <section class="page" id="monitoring-page">
         <div class="section-heading"><div><h2>Sensor Monitoring</h2><p>Live values read from Firebase</p></div><span class="mini-pill">LIVE DATA</span></div>
-        <div class="metrics-grid">
-          <article class="metric-card"><p class="metric-label">Temperature</p><div class="metric-value"><span id="temperature-value-2">--</span> <small>°C</small></div><p class="metric-note">Slave Node 01</p></article>
-          <article class="metric-card"><p class="metric-label">Relative Humidity</p><div class="metric-value"><span id="humidity-value-2">--</span> <small>%</small></div><p class="metric-note">Slave Node 01</p></article>
-          <article class="metric-card"><p class="metric-label">Connected Nodes</p><div class="metric-value"><span id="active-nodes-value-2">--</span> <small>/ 2</small></div><p class="metric-note">Master and slave nodes</p></article>
+        <div class="metrics-grid metrics-grid-three">
+          <article class="metric-card"><p class="metric-label">Temperature</p><div class="metric-value"><span id="temperature-value-2">--</span> <small>°C</small></div><p class="metric-note">DHT22 · Master controller</p></article>
+          <article class="metric-card"><p class="metric-label">Relative Humidity</p><div class="metric-value"><span id="humidity-value-2">--</span> <small>%</small></div><p class="metric-note">DHT22 · Master controller</p></article>
+          <article class="metric-card"><p class="metric-label">Controller Status</p><div class="metric-value" style="font-size:20px"><span id="active-nodes-value-2">OFFLINE</span></div><p class="metric-note">One ESP8266 controller</p></article>
         </div>
-        <article class="panel chart-panel"><div class="panel-heading"><div><h3>Temperature History</h3><p>Values received while this page is open</p></div></div><div class="chart-wrap tall"><canvas id="monitoringChart"></canvas></div></article>
+        <article class="panel chart-panel"><div class="panel-heading"><div><h3>Temperature History</h3><p>Temperature trend · last 60 minutes</p></div></div><div class="chart-wrap tall"><canvas id="monitoringChart"></canvas></div></article>
       </section>
 
       <section class="page" id="controls-page">
         <div class="section-heading"><div><h2>System Controls</h2><p>Send ventilation commands to Firebase</p></div></div>
-        <article class="panel control-page-panel"><div class="fan-display large"><div class="fan-symbol" id="fan-symbol-control"><img src="Fan.svg" alt="Exhaust Fan" style="width: 96px; height: 96px; object-fit: contain; vertical-align: middle;"></div><h2 id="fan-title-control">Waiting for status</h2><p>Ventilation unit · Main controller</p><span class="state-pill off" id="fan-status-control">UNKNOWN</span></div><div class="control-settings">
-          <label class="field-label" for="mode-select-control">OPERATING MODE</label><select id="mode-select-control"><option value="MANUAL">Manual</option><option value="AUTOMATIC">Automatic</option></select>
+        <article class="panel control-page-panel"><div class="fan-display large"><div class="fan-symbol" id="fan-symbol-control">✥</div><h2 id="fan-title-control">Waiting for status</h2><p>Ventilation unit · Main controller</p><span class="state-pill off" id="fan-status-control">UNKNOWN</span></div><div class="control-settings">
+          <label class="field-label" for="mode-select-control">OPERATING MODE</label><select id="mode-select-control"><option value="MANUAL">Manual</option><option value="AUTO">Automatic</option></select>
           <div class="control-buttons"><button class="button button-on" id="turn-on-control" type="button">⏻ Turn ON</button><button class="button button-off" id="turn-off-control" type="button">⏻ Turn OFF</button></div>
-          <p class="demo-note" id="control-message-2">Commands are sent to Firebase. Physical operation requires the ESP32 integration.</p>
+          <p class="demo-note" id="control-message-2">Commands are sent to Firebase. Physical operation requires the ESP8266 controller to be online.</p>
         </div></article>
       </section>
 
       <section class="page" id="devices-page">
         <div class="section-heading"><div><h2>Device Management</h2><p>Device status read from Firebase</p></div></div>
-        <article class="panel nodes-panel"><div class="node-list">
-          <div class="node-row"><span class="node-icon">▣</span><div class="node-info"><strong>Master Node</strong><small>Central controller · Wireless gateway</small></div><span class="node-state" id="master-status-2">Unknown</span></div>
-          <div class="node-row"><span class="node-icon">🌡</span><div class="node-info"><strong>Slave Node 01</strong><small>Temperature and humidity sensor</small></div><span class="node-state" id="slave1-status-2">Unknown</span></div>
+        <article class="panel nodes-panel"><div class="panel-heading"><div><h3>Device Status</h3><p>Single ESP8266 controller</p></div><span class="mini-pill">DEVICE STATUS</span></div><div class="node-list">
+          <div class="node-row"><span class="node-icon">▣</span><div class="node-info"><strong>AEROFLOW Master Controller · ESP8266</strong><small>DHT22 sensor, relay, fan, and Wi-Fi connection</small><small id="master-last-seen-2">Last communication: waiting for heartbeat</small></div><span class="node-state node-offline" id="master-status-2">OFFLINE</span></div>
         </div></article>
-        <div class="notice"><strong>Hardware integration status</strong><p>Firebase is connected to this website. The device statuses will represent real hardware only after the ESP32 begins updating these database values.</p></div>
+        <div class="notice"><strong>Hardware architecture</strong><p>This installation uses one ESP8266 as the master controller. The DHT22 is a sensor connected directly to that controller; it is not a separate slave node.</p></div>
       </section>
-      <footer>© 2026 AMIHAN · IoT SMART AIR CIRCULATION SYSTEM <span>FIREBASE CONNECTED</span></footer>
+      <footer>© 2026 © 2026 AEROFLOW · IoT SMART AIR CIRCULATION SYSTEM <span>FIREBASE CONNECTED</span></footer>
     </main>
   </div>
   <script type="module" src="script.js"></script>
