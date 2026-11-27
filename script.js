@@ -66,28 +66,6 @@ let temperatureChart;
 let monitoringChart;
 const historyLabels = [];
 const historyValues = [];
-const historyTimestamps = [];
-let latestMasterHeartbeat = 0;
-const DEVICE_OFFLINE_AFTER_MS = 15000;
-
-function updateMasterStatus() {
-  const now = Date.now();
-  const age = latestMasterHeartbeat ? now - latestMasterHeartbeat : Infinity;
-  const online = age >= 0 && age <= DEVICE_OFFLINE_AFTER_MS;
-  const status = online ? "ONLINE" : "OFFLINE";
-  ["master-status", "master-status-2"].forEach(id => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    el.textContent = status;
-    el.className = "node-state " + (online ? "node-online" : "node-offline");
-  });
-  setText(["active-nodes-value"], online ? "1" : "0");
-  setText(["active-nodes-value-2"], status);
-  const lastSeenText = latestMasterHeartbeat
-    ? "Last communication: " + new Date(latestMasterHeartbeat).toLocaleString()
-    : "Last communication: no heartbeat received";
-  setText(["master-last-seen", "master-last-seen-2"], lastSeenText);
-}
 
 function startDatabaseListeners() {
   if (listenersStarted) return;
@@ -127,16 +105,25 @@ function startDatabaseListeners() {
     setText(["control-message", "control-message-2"], note);
   });
 
-  onValue(ref(database, "devices/master"), (snapshot) => {
-    const master = snapshot.val() || {};
-    // Firmware heartbeat is stored as Unix epoch milliseconds at devices/master/lastSeen.
-    latestMasterHeartbeat = Number(master.lastSeen) || 0;
-    updateMasterStatus();
+  onValue(ref(database, "devices"), (snapshot) => {
+    const devices = snapshot.val() || {};
+    const nodes = ["master", "slave1", "slave2"];
+    const onlineCount = nodes.filter(key => String(devices[key] || "").toLowerCase() === "online").length;
+    setText(["active-nodes-value", "active-nodes-value-2"], String(onlineCount));
+    nodes.forEach(key => {
+      const value = devices[key] || "unknown";
+      const ids = key === "master" ? ["master-status", "master-status-2"]
+        : key === "slave1" ? ["slave1-status", "slave1-status-2"]
+        : ["slave2-status", "slave2-status-2"];
+      ids.forEach(id => {
+        const element = document.getElementById(id);
+        element.textContent = String(value);
+        element.className = "node-state " + (String(value).toLowerCase() === "online" ? "node-online" : "node-offline");
+      });
+    });
   });
 
   createCharts();
-  updateMasterStatus();
-  setInterval(updateMasterStatus, 1000);
 }
 
 function setText(ids, value) {
@@ -167,15 +154,14 @@ function setFanDisplay(state) {
     : "No actual fan state has been reported yet.";
 }
 function setModeDisplay(mode) {
-  const normalized = String(mode).toUpperCase() === "AUTOMATIC" ? "AUTO" : String(mode).toUpperCase();
-  document.getElementById("mode-select").value = normalized;
-  document.getElementById("mode-select-control").value = normalized;
+  document.getElementById("mode-select").value = mode;
+  document.getElementById("mode-select-control").value = mode;
 }
 
 async function sendVentilationCommand(values) {
   try {
     await update(ref(database, "ventilation"), values);
-    setText(["control-message", "control-message-2"], "Command saved to Firebase. The ESP8266 must receive it to operate the physical fan.");
+    setText(["control-message", "control-message-2"], "Command saved to Firebase. The ESP32 must receive it to operate the physical fan.");
   } catch (error) {
     setText(["control-message", "control-message-2"], `Could not update Firebase: ${error.message}`);
   }
@@ -210,16 +196,8 @@ function createCharts() {
       responsive: true, maintainAspectRatio: false,
       animation: false, plugins: {legend: {display: false}},
       scales: {
-        y: {
-          min: 20, max: 30,
-          grid: {color: "#dfe7ec"},
-          title: {display: true, text: "Temperature (°C)", color: "#526273", font: {size: 13, weight: "600"}},
-          ticks: {color: "#526273", font: {size: 12, weight: "600"}, stepSize: 2, callback: value => Number(value).toFixed(0) + "°"}
-        },
-        x: {
-          grid: {display: false},
-          ticks: {color: "#526273", font: {size: 11, weight: "600"}, maxTicksLimit: 6, maxRotation: 0, autoSkip: true}
-        }
+        y: {grid: {color: "#edf1f4"}, ticks: {color: "#8996a2", font: {size: 10}}},
+        x: {grid: {display: false}, ticks: {color: "#8996a2", font: {size: 10}}}
       }
     }
   };
@@ -227,38 +205,10 @@ function createCharts() {
   monitoringChart = new Chart(document.getElementById("monitoringChart"), structuredClone(config));
 }
 function addTemperaturePoint(value) {
-  const now = Date.now();
-  const label = new Date(now).toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"});
+  const label = new Date().toLocaleTimeString([], {hour: "2-digit", minute: "2-digit", second: "2-digit"});
   historyLabels.push(label);
   historyValues.push(value);
-  historyTimestamps.push(now);
-
-  // Keep only the most recent 60 minutes of readings.
-  const cutoff = now - 60 * 60 * 1000;
-  while (historyTimestamps.length && historyTimestamps[0] < cutoff) {
-    historyTimestamps.shift();
-    historyLabels.shift();
-    historyValues.shift();
-  }
-
-  // Use a useful 10°C minimum vertical span, rounded to 2°C intervals.
-  if (historyValues.length) {
-    const low = Math.min(...historyValues);
-    const high = Math.max(...historyValues);
-    let axisMin = Math.floor((low - 1) / 2) * 2;
-    let axisMax = axisMin + 10;
-    if (high + 1 > axisMax) {
-      axisMax = Math.ceil((high + 1) / 2) * 2;
-      axisMin = axisMax - 10;
-    }
-    [temperatureChart, monitoringChart].forEach(chart => {
-      if (chart) {
-        chart.options.scales.y.min = axisMin;
-        chart.options.scales.y.max = axisMax;
-      }
-    });
-  }
-
+  if (historyLabels.length > 20) { historyLabels.shift(); historyValues.shift(); }
   [temperatureChart, monitoringChart].forEach(chart => {
     if (chart) chart.update();
   });
@@ -269,7 +219,7 @@ const pageDetails = {
   overview: ["Dashboard Overview", "Monitor your indoor environment and ventilation system."],
   monitoring: ["Sensor Monitoring", "View live environmental readings and trends."],
   controls: ["System Controls", "Manage the ventilation unit and operating mode."],
-  devices: ["Device Management", "View the ESP8266 master controller."]
+  devices: ["Device Management", "View the master–slave sensor network."]
 };
 document.querySelectorAll(".nav-link").forEach(button => {
   button.addEventListener("click", () => {
