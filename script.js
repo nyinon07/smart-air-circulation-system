@@ -97,7 +97,6 @@ function startDatabaseListeners() {
   onValue(connectionRef, (snapshot) => {
     const connected = snapshot.val() === true;
     document.getElementById("connection-label").textContent = connected ? "Database connected" : "Database offline";
-    document.getElementById("top-status").textContent = connected ? "DATABASE ONLINE" : "DATABASE OFFLINE";
     document.getElementById("connection-dot").style.background = connected ? "#38c99c" : "#d97777";
   });
 
@@ -327,7 +326,7 @@ const pageDetails = {
   overview: ["Dashboard Overview", "Monitor your indoor environment and ventilation system."],
   monitoring: ["Sensor Monitoring", "View live environmental readings and trends."],
   controls: ["System Controls", "Manage the ventilation unit and operating mode."],
-  devices: ["Device Management", "View the ESP8266 master controller."]
+  devices: ["Device Management", "View the ESP8266 controller."]
 };
 document.querySelectorAll(".nav-link").forEach(button => {
   button.addEventListener("click", () => {
