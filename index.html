@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="AEROFLOW smart air circulation monitoring dashboard">
-  <title>AEROFLOW | Smart Air Circulation</title>
+  <meta name="description" content="AMIHAN smart air circulation monitoring dashboard">
+  <title>AMIHAN | Smart Air Circulation</title>
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
@@ -44,15 +44,13 @@
     <main class="main-content">
       <header class="topbar">
         <div><p class="eyebrow">SMART AIR CIRCULATION SYSTEM</p><h1 id="page-title">Dashboard Overview</h1><p class="subheading" id="page-subtitle">Monitor your indoor environment and ventilation system.</p></div>
-        <div class="topbar-right"><span class="online-pill" id="top-status">CONNECTING</span><div class="avatar">AF</div></div>
       </header>
 
       <section class="page active" id="overview-page">
         <div class="section-heading"><div><h2>Environmental Overview</h2><p>Readings from Firebase Realtime Database</p></div><span class="updated-label">Last update: <span id="last-updated">Waiting...</span></span></div>
-        <div class="metrics-grid metrics-grid-three">
-          <article class="metric-card"><div class="metric-top"><span class="metric-icon orange">🌡</span><span class="node-tag">MASTER</span></div><p class="metric-label">Temperature</p><div class="metric-value"><span id="temperature-value">--</span> <small>°C</small></div><p class="metric-note">Current DHT22 reading</p></article>
-          <article class="metric-card"><div class="metric-top"><span class="metric-icon blue">💧</span><span class="node-tag">MASTER</span></div><p class="metric-label">Humidity</p><div class="metric-value"><span id="humidity-value">--</span> <small>%</small></div><p class="metric-note">Relative humidity</p></article>
-          <article class="metric-card"><div class="metric-top"><span class="metric-icon purple">⌘</span><span class="node-tag">DEVICE</span></div><p class="metric-label">Active Controllers</p><div class="metric-value"><span id="active-nodes-value">0</span> <small>/ 1</small></div><p class="metric-note">ESP8266 master controller</p></article>
+        <div class="metrics-grid metrics-grid-two">
+          <article class="metric-card"><div class="metric-top"><span class="metric-icon orange">🌡</span></div><p class="metric-label">Temperature</p><div class="metric-value"><span id="temperature-value">--</span> <small>°C</small></div><p class="metric-note">Current DHT22 reading</p></article>
+          <article class="metric-card"><div class="metric-top"><span class="metric-icon blue">💧</span></div><p class="metric-label">Humidity</p><div class="metric-value"><span id="humidity-value">--</span> <small>%</small></div><p class="metric-note">Relative humidity</p></article>
         </div>
         <div class="content-grid">
           <article class="panel chart-panel"><div class="panel-heading"><div><h3>Temperature History</h3><p>Temperature trend · last 60 minutes</p></div><span class="mini-pill">LIVE DATA</span></div><div class="chart-wrap"><canvas id="temperatureChart"></canvas></div></article>
@@ -65,24 +63,24 @@
             <p class="demo-note" id="control-message">Commands are sent to Firebase. Physical operation requires the ESP8266 controller to be online.</p>
           </article>
         </div>
-        <article class="panel nodes-panel"><div class="panel-heading"><div><h3>Controller Status</h3><p>Single-device architecture</p></div><span class="mini-pill">DEVICE STATUS</span></div><div class="node-list">
-          <div class="node-row"><span class="node-icon">▣</span><div class="node-info"><strong>AEROFLOW Master Controller · ESP8266</strong><small>DHT22 temperature and humidity · Relay and fan · Wi-Fi</small><small id="master-last-seen">Last communication: waiting for heartbeat</small></div><span class="node-state node-offline" id="master-status">OFFLINE</span></div>
+        <article class="panel nodes-panel"><div class="panel-heading"><div><h3>Controller Status</h3></div><span class="mini-pill">DEVICE STATUS</span></div><div class="node-list">
+          <div class="node-row"><span class="node-icon">▣</span><div class="node-info"><strong>AMIHAN Controller · ESP8266</strong><small>DHT22 temperature and humidity · Relay and fan · Wi-Fi</small><small id="master-last-seen">Last communication: waiting for heartbeat</small></div><span class="node-state node-offline" id="master-status">OFFLINE</span></div>
         </div></article>
       </section>
 
       <section class="page" id="monitoring-page">
         <div class="section-heading"><div><h2>Sensor Monitoring</h2><p>Live values read from Firebase</p></div><span class="mini-pill">LIVE DATA</span></div>
         <div class="metrics-grid metrics-grid-three">
-          <article class="metric-card"><p class="metric-label">Temperature</p><div class="metric-value"><span id="temperature-value-2">--</span> <small>°C</small></div><p class="metric-note">DHT22 · Master controller</p></article>
-          <article class="metric-card"><p class="metric-label">Relative Humidity</p><div class="metric-value"><span id="humidity-value-2">--</span> <small>%</small></div><p class="metric-note">DHT22 · Master controller</p></article>
-          <article class="metric-card"><p class="metric-label">Controller Status</p><div class="metric-value" style="font-size:20px"><span id="active-nodes-value-2">OFFLINE</span></div><p class="metric-note">One ESP8266 controller</p></article>
+          <article class="metric-card"><p class="metric-label">Temperature</p><div class="metric-value"><span id="temperature-value-2">--</span> <small>°C</small></div><p class="metric-note">DHT22 · Controller</p></article>
+          <article class="metric-card"><p class="metric-label">Relative Humidity</p><div class="metric-value"><span id="humidity-value-2">--</span> <small>%</small></div><p class="metric-note">DHT22 · Controller</p></article>
+          <article class="metric-card"><p class="metric-label">Controller Status</p><div class="metric-value" style="font-size:20px"><span id="active-nodes-value-2">OFFLINE</span></div><p class="metric-note">ESP8266 controller</p></article>
         </div>
         <article class="panel chart-panel"><div class="panel-heading"><div><h3>Temperature History</h3><p>Temperature trend · last 60 minutes</p></div></div><div class="chart-wrap tall"><canvas id="monitoringChart"></canvas></div></article>
       </section>
 
       <section class="page" id="controls-page">
         <div class="section-heading"><div><h2>System Controls</h2><p>Send ventilation commands to Firebase</p></div></div>
-        <article class="panel control-page-panel"><div class="fan-display large"><div class="fan-symbol" id="fan-symbol-control"><img src="fan.svg" alt="" /></div><h2 id="fan-title-control">Waiting for status</h2><p>Ventilation unit · Main controller</p><span class="state-pill off" id="fan-status-control">UNKNOWN</span></div><div class="control-settings">
+        <article class="panel control-page-panel"><div class="fan-display large"><div class="fan-symbol" id="fan-symbol-control"><img src="fan.svg" alt="" /></div><h2 id="fan-title-control">Waiting for status</h2><p>Ventilation unit · Controller</p><span class="state-pill off" id="fan-status-control">UNKNOWN</span></div><div class="control-settings">
           <label class="field-label" for="mode-select-control">OPERATING MODE</label><select id="mode-select-control"><option value="MANUAL">Manual</option><option value="AUTO">Automatic</option></select>
           <div class="control-buttons"><button class="button button-on" id="turn-on-control" type="button">⏻ Turn ON</button><button class="button button-off" id="turn-off-control" type="button">⏻ Turn OFF</button></div>
           <p class="demo-note" id="control-message-2">Commands are sent to Firebase. Physical operation requires the ESP8266 controller to be online.</p>
@@ -91,12 +89,11 @@
 
       <section class="page" id="devices-page">
         <div class="section-heading"><div><h2>Device Management</h2><p>Device status read from Firebase</p></div></div>
-        <article class="panel nodes-panel"><div class="panel-heading"><div><h3>Device Status</h3><p>Single ESP8266 controller</p></div><span class="mini-pill">DEVICE STATUS</span></div><div class="node-list">
-          <div class="node-row"><span class="node-icon">▣</span><div class="node-info"><strong>AEROFLOW Master Controller · ESP8266</strong><small>DHT22 sensor, relay, fan, and Wi-Fi connection</small><small id="master-last-seen-2">Last communication: waiting for heartbeat</small></div><span class="node-state node-offline" id="master-status-2">OFFLINE</span></div>
+        <article class="panel nodes-panel"><div class="panel-heading"><div><h3>Device Status</h3><p>ESP8266 controller</p></div><span class="mini-pill">DEVICE STATUS</span></div><div class="node-list">
+          <div class="node-row"><span class="node-icon">▣</span><div class="node-info"><strong>AMIHAN Controller · ESP8266</strong><small>DHT22 sensor, relay, fan, and Wi-Fi connection</small><small id="master-last-seen-2">Last communication: waiting for heartbeat</small></div><span class="node-state node-offline" id="master-status-2">OFFLINE</span></div>
         </div></article>
-        <div class="notice"><strong>Hardware architecture</strong><p>This installation uses one ESP8266 as the master controller. The DHT22 is a sensor connected directly to that controller; it is not a separate slave node.</p></div>
       </section>
-      <footer>© 2026 AMIHAN · IoT SMART AIR CIRCULATION SYSTEM <span>FIREBASE CONNECTED</span></footer>
+      <footer>© 2026 AMIHAN · IoT SMART AIR CIRCULATION SYSTEM</footer>
     </main>
   </div>
   <script type="module" src="script.js"></script>
